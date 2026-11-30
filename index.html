@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هدية صغيرة لبسبوسة ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff0f5, #ffe4ec, #fce7f3);
+      color: #2d1b24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 22px;
+      animation: floatUp linear forwards;
+      opacity: 0.85;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.25) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* شاشة صندوق الهدية */
+    .gift-stage {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 36px 24px;
+      box-shadow: 0 18px 45px rgba(219, 39, 119, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .gift-stage h1 {
+      font-size: 1.55rem;
+      color: #be185d;
+      margin-bottom: 10px;
+    }
+
+    .gift-stage p {
+      font-size: 0.98rem;
+      color: #6b4c5b;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .gift-box-wrapper {
+      display: inline-block;
+      cursor: pointer;
+      user-select: none;
+      padding: 12px;
+      transition: transform 0.25s ease;
+    }
+
+    .gift-box-wrapper:hover {
+      transform: scale(1.05);
+    }
+
+    .gift-box {
+      position: relative;
+      width: 140px;
+      height: 130px;
+      margin: 0 auto;
+      animation: gentleShake 2.2s infinite ease-in-out;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: rotate(0deg); }
+      10% { transform: rotate(-5deg); }
+      20% { transform: rotate(5deg); }
+      30% { transform: rotate(-4deg); }
+      40% { transform: rotate(4deg); }
+      50% { transform: rotate(0deg); }
+    }
+
+    .gift-lid {
+      position: relative;
+      width: 154px;
+      height: 34px;
+      left: -7px;
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      border-radius: 10px;
+      box-shadow: 0 6px 14px rgba(225, 29, 72, 0.28);
+      z-index: 3;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    }
+
+    .gift-lid::before {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fbbf24;
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 28px;
+      z-index: 4;
+    }
+
+    .gift-body {
+      position: relative;
+      width: 140px;
+      height: 100px;
+      top: -2px;
+      background: linear-gradient(180deg, #fb7185, #e11d48);
+      border-radius: 0 0 16px 16px;
+      box-shadow: 0 12px 24px rgba(190, 24, 93, 0.25);
+      z-index: 2;
+    }
+
+    .gift-body::before {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fbbf24;
+    }
+
+    .open-btn {
+      margin-top: 26px;
+      background: linear-gradient(135deg, #ec4899, #e11d48);
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(225, 29, 72, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .open-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* كارت الهدية بعد الفتح */
+    .card-stage {
+      display: none;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 26px 20px 30px;
+      box-shadow: 0 20px 50px rgba(190, 24, 93, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      animation: fadeSlideUp 0.7s ease forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .card-header h2 {
+      font-size: 1.4rem;
+      color: #be185d;
+      margin-bottom: 4px;
+    }
+
+    .card-header span {
+      font-size: 0.88rem;
+      color: #9d174d;
+      opacity: 0.85;
+    }
+
+    /* ألبوم الصور */
+    .gallery-box {
+      background: #fff7fa;
+      border: 1px solid #fbcfe8;
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      max-height: 360px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fde8ef;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(157, 23, 77, 0.12);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.3s ease;
+    }
+
+    .photo-caption {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #831843;
+      min-height: 24px;
+      margin-bottom: 12px;
+    }
+
+    .gallery-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      background: #fff;
+      color: #be185d;
+      border: 1.5px solid #f9a8d4;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: #fdf2f8;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f9a8d4;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dot.active {
+      width: 20px;
+      border-radius: 999px;
+      background: #e11d48;
+    }
+
+    /* نص الرسالة */
+    .message-box {
+      background: #fff;
+      border-right: 4px solid #ec4899;
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: 0 6px 18px rgba(190, 24, 93, 0.06);
+      margin-bottom: 22px;
+    }
+
+    .message-box p {
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: #2d1b24;
+      white-space: pre-line;
+    }
+
+    /* أزرار المصالحة */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .forgive-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ec4899, #e11d48);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(225, 29, 72, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .forgive-btn:active {
+      transform: scale(0.98);
+    }
+
+    .tease-btn {
+      width: 100%;
+      background: #fff1f5;
+      color: #be185d;
+      border: 1.5px solid #fbcfe8;
+      padding: 12px;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .response-banner {
+      display: none;
+      margin-top: 14px;
+      background: #fdf2f8;
+      border: 1.5px solid #f472b6;
+      color: #9d174d;
+      padding: 14px;
+      border-radius: 16px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <div class="container">
+    <!-- مرحلة الهدية -->
+    <div class="gift-stage" id="giftStage">
+      <h1>في هدية صغيرة ليكِ يا بسبوسة 🎁</h1>
+      <p>دوسي على الصندوق عشان تفتحيها وتشوفي اللي جواه ❤️</p>
+
+      <div class="gift-box-wrapper" onclick="openGift()">
+        <div class="gift-box">
+          <div class="gift-bow">🎀</div>
+          <div class="gift-lid" id="giftLid"></div>
+          <div class="gift-body"></div>
+        </div>
+      </div>
+
+      <div>
+        <button class="open-btn" onclick="openGift()">افتحي الهدية ✨</button>
+      </div>
+    </div>
+
+    <!-- مرحلة الكارت والصور والرسالة -->
+    <div class="card-stage" id="cardStage">
+      <div class="card-header">
+        <h2>يا بسبوسة ❤️</h2>
+        <span>ذكرياتنا الحلوة وكلمتين من القلب</span>
+      </div>
+
+      <div class="gallery-box">
+        <div class="photo-frame">
+          <img id="slideImage" src="https://i.ibb.co/BKS4RJLq/IMG-1068.jpg" alt="ذكرى" />
+        </div>
+        <div class="photo-caption" id="slideCaption">أحلى خروجة وقهوة سوا بالليل ✨</div>
+        <div class="gallery-controls">
+          <button class="nav-btn" onclick="prevSlide()">السابق →</button>
+          <div class="dots" id="dotsContainer"></div>
+          <button class="nav-btn" onclick="nextSlide()">← التالي</button>
+        </div>
+      </div>
+
+      <div class="message-box">
+        <p>أنا بحبك بجد، من غير أي كلام زيادة. إنتي حبيبتي وأحلى حاجة في قلبي، وأكتر حاجة حلوة بتحصل لي في يومي. وجودك لوحده بيفرحني وبيديني طاقة حلوة، وكل حاجة حلوة بتبدأ لما بفتكرك أو بتكلم معاكي. مبسوط إنك في حياتي، وبحبك أكتر كل يوم. ربنا يخليكي ليا دايماً. ❤️</p>
+      </div>
+
+      <div class="actions">
+        <button class="forgive-btn" onclick="handleForgive()">خلاص سامحتك يا عم ❤️😄</button>
+        <button class="tease-btn" id="teaseBtn" onclick="handleTease()">لسه زعلانة شوية 🙄</button>
+      </div>
+
+      <div class="response-banner" id="responseBanner"></div>
+    </div>
+  </div>
+
+  <script>
+    const slides = [
+      {
+        url: "https://i.ibb.co/BKS4RJLq/IMG-1068.jpg",
+        caption: "أحلى خروجة وقهوة سوا بالليل ✨"
+      },
+      {
+        url: "https://i.ibb.co/r2N1Td6Q/IMG-5770.jpg",
+        caption: "أحلى ضحكة وهزار مع بعض 😂❤️"
+      },
+      {
+        url: "https://i.ibb.co/C5f31sbt/IMG-6299.jpg",
+        caption: "وقت الغروب والجو الرايق بوجودك 🌅"
+      },
+      {
+        url: "https://i.ibb.co/C3W7jXGF/IMG-2800.jpg",
+        caption: "أحلى لوك وأحلى خروجة سوا 💕"
+      },
+      {
+        url: "https://i.ibb.co/gN94sgY/IMG-5721.jpg",
+        caption: "القلب ده ليكِ دايماً يا بسبوسة 💖"
+      }
+    ];
+
+    let currentIndex = 0;
+    let teaseCount = 0;
+
+    function renderDots() {
+      const dotsContainer = document.getElementById("dotsContainer");
+      dotsContainer.innerHTML = "";
+      slides.forEach((_, idx) => {
+        const dot = document.createElement("span");
+        dot.className = "dot" + (idx === currentIndex ? " active" : "");
+        dot.onclick = () => goToSlide(idx);
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    function goToSlide(index) {
+      currentIndex = (index + slides.length) % slides.length;
+      const imgEl = document.getElementById("slideImage");
+      const capEl = document.getElementById("slideCaption");
+      imgEl.style.opacity = "0.2";
+      setTimeout(() => {
+        imgEl.src = slides[currentIndex].url;
+        capEl.textContent = slides[currentIndex].caption;
+        imgEl.style.opacity = "1";
+      }, 150);
+      renderDots();
+    }
+
+    function nextSlide() {
+      goToSlide(currentIndex + 1);
+    }
+
+    function prevSlide() {
+      goToSlide(currentIndex - 1);
+    }
+
+    function spawnHeart(count = 1) {
+      const container = document.getElementById("heartsContainer");
+      const emojis = ["❤️", "💖", "💕", "✨", "🌸"];
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement("div");
+        heart.className = "floating-heart";
+        heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        heart.style.left = Math.random() * 94 + "%";
+        heart.style.fontSize = (18 + Math.random() * 16) + "px";
+        heart.style.animationDuration = (3.5 + Math.random() * 2.5) + "s";
+        container.appendChild(heart);
+        setTimeout(() => heart.remove(), 6200);
+      }
+    }
+
+    function openGift() {
+      const lid = document.getElementById("giftLid");
+      lid.style.transform = "translateY(-90px) rotate(-18deg)";
+      lid.style.opacity = "0";
+      spawnHeart(18);
+
+      setTimeout(() => {
+        document.getElementById("giftStage").style.display = "none";
+        document.getElementById("cardStage").style.display = "block";
+        renderDots();
+        spawnHeart(10);
+      }, 550);
+    }
+
+    function handleForgive() {
+      const banner = document.getElementById("responseBanner");
+      banner.style.display = "block";
+      banner.innerHTML = "يا أحلى حاجة في الدنيا ❤️<br/>وعد مني مفيش زعل تاني وهفضل دايماً أحافظ على ضحكتك 😍";
+      spawnHeart(22);
+    }
+
+    function handleTease() {
+      teaseCount++;
+      const banner = document.getElementById("responseBanner");
+      const teaseBtn = document.getElementById("teaseBtn");
+      banner.style.display = "block";
+
+      if (teaseCount === 1) {
+        banner.textContent = "طب بصي على الصور تاني كده.. مش هتهون عليكي أزعل 😅❤️";
+      } else if (teaseCount === 2) {
+        banner.textContent = "حقك عليا والله.. طب إيه رأيك نخرج خروجة حلوة ونصفي؟ 🥺💕";
+      } else {
+        banner.textContent = "خلاص بقى كفاية دلع يا بسبوسة.. دوسي على الزرار البينك وصاليني 😂❤️";
+        teaseBtn.style.transform = "scale(0.92)";
+      }
+      spawnHeart(6);
+    }
+
+    setInterval(() => spawnHeart(1), 1600);
+  </script>
+</body>
+</html>
